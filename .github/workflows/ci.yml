@@ -21,6 +21,4 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check JavaScript syntax
         run: git ls-files -z -- '*.js' | xargs -0 -n1 node --check
-      - name: Test package
-        run: |
-          node bin/tars-deploy --help | grep -F 'Usage: tars-deploy'
+      - run: node --test test/regression.js
